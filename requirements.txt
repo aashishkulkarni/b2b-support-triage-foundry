@@ -1,0 +1,5 @@
+# Needed only for live runs against Microsoft Foundry.
+# The stub clients, pipeline and all unit tests run with the standard library alone.
+azure-ai-projects>=2.3.0
+azure-identity>=1.17
+python-dotenv>=1.0
