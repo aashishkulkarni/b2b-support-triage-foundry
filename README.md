@@ -1,14 +1,14 @@
 # b2b-support-triage-foundry
 
-B2B support ticket triage prototype on Microsoft Foundry and Python. Classifies tickets, checks account data via tools, and drafts replies for human review, with priority, SLA and escalation calculated in code. Tested on fictional data for cross-account leakage and missed escalations.
+A support ticket triage prototype for B2B customers, built with Microsoft Foundry and Python. It sorts each ticket, looks up the customer's account, and writes a draft reply for a person to check. Priority, SLA and escalation are worked out in code, not by the model. I tested it on made-up data, mainly to see whether it ever leaks one customer's data to another or misses a ticket that needed a human.
 
-> **Status:** Phase 1 is built and tested offline (all 7 steps). Remaining: the first live run against a deployed model, which has not happened. See the [risk note](docs/risk-note.md). Step 4 is done offline: the model client interface, stub client, schema validation, leakage check, pipeline and Foundry client are built and tested with fake SDK objects. The Foundry client has never been run against a real deployment yet. The remaining steps are listed under [Build plan](#build-plan). Values marked *initial* (such as the priority matrix) are proposals that get finalised and tested in the step noted.
+> **Status:** Phase 1 (the batch pipeline) is built and tested. It has run live against a `gpt-5-nano` deployment on a 5-ticket sample: all 5 records were valid and both risk metrics were 0. That sample is too small to prove anything, and a full 60-ticket run is still to do. See the [risk note](docs/risk-note.md) for the limits and the [build plan](#build-plan) for what's next.
 
 > **Fictional data only.** Every account, person, ticket and incident in this project is invented. It does not reference any real company, product, customer or internal system.
 
 ## Purpose
 
-A personal portfolio prototype that demonstrates AI solution design: using a language model where it is strong (reading and writing text) and keeping the decisions that must be correct and auditable (priority, SLA, escalation, data access) in deterministic Python.
+I built this as a portfolio project to show how I'd design an AI solution for a real support team. The idea is simple: let the model do what it's good at, which is reading a ticket and writing a draft reply, and keep the things that have to be right (priority, SLA, escalation and who can see which account's data) in ordinary Python that I can test.
 
 ## What it does
 
