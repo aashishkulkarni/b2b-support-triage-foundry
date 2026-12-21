@@ -221,3 +221,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Evaluation run outputs (local; keep the folder via .gitkeep)
+tests/results/*.json
