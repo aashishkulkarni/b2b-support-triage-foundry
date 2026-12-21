@@ -1,0 +1,5 @@
+{
+  "as_of": "2026-03-10T12:00:00Z",
+  "sla_at_risk_elapsed_fraction": 0.75,
+  "note": "Fixed processing time used for every ticket so SLA-risk results are reproducible. Fictional data only."
+}

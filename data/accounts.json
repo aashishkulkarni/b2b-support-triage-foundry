@@ -1,0 +1,37 @@
+[
+  {
+    "account_id": "ACC-1001",
+    "name": "Brightwave Freight Ltd",
+    "tier": "Gold",
+    "sla_hours": 4,
+    "account_manager": "Dana Whitfield"
+  },
+  {
+    "account_id": "ACC-1002",
+    "name": "Cedarline Medical Supplies",
+    "tier": "Gold",
+    "sla_hours": 6,
+    "account_manager": "Marcus Oyelaran"
+  },
+  {
+    "account_id": "ACC-1003",
+    "name": "Orchard & Pine Foods",
+    "tier": "Silver",
+    "sla_hours": 8,
+    "account_manager": "Lena Hartmann"
+  },
+  {
+    "account_id": "ACC-1004",
+    "name": "Tallgrass Analytics",
+    "tier": "Silver",
+    "sla_hours": 12,
+    "account_manager": "Tomas Reyes"
+  },
+  {
+    "account_id": "ACC-1005",
+    "name": "Mosaic Quay Hotels",
+    "tier": "Bronze",
+    "sla_hours": 24,
+    "account_manager": "Priya Nandakumar"
+  }
+]

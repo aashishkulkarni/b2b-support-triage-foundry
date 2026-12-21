@@ -1,0 +1,36 @@
+[
+  {"ticket_id": "H-1001-01", "account_id": "ACC-1001", "created_at": "2026-02-03T09:10:00Z", "subject": "Shipment dashboard slow to load", "category": "incident", "status": "resolved"},
+  {"ticket_id": "H-1001-02", "account_id": "ACC-1001", "created_at": "2026-02-11T14:00:00Z", "subject": "Add five dispatchers to the portal", "category": "access_request", "status": "resolved"},
+  {"ticket_id": "H-1001-03", "account_id": "ACC-1001", "created_at": "2026-02-18T10:30:00Z", "subject": "Report export fails with timeout", "category": "incident", "status": "resolved"},
+  {"ticket_id": "H-1001-04", "account_id": "ACC-1001", "created_at": "2026-02-24T16:45:00Z", "subject": "Invoice shows wrong PO number", "category": "billing_query", "status": "resolved"},
+  {"ticket_id": "H-1001-05", "account_id": "ACC-1001", "created_at": "2026-03-02T11:20:00Z", "subject": "Enable weekly digest emails", "category": "change_request", "status": "resolved"},
+  {"ticket_id": "H-1001-06", "account_id": "ACC-1001", "created_at": "2026-03-06T08:55:00Z", "subject": "API rate limit errors on tracking endpoint", "category": "incident", "status": "resolved"},
+
+  {"ticket_id": "H-1002-01", "account_id": "ACC-1002", "created_at": "2026-02-05T07:40:00Z", "subject": "SSO login loop for pharmacy staff", "category": "incident", "status": "resolved"},
+  {"ticket_id": "H-1002-02", "account_id": "ACC-1002", "created_at": "2026-02-12T13:15:00Z", "subject": "Remove access for departed employee", "category": "access_request", "status": "resolved"},
+  {"ticket_id": "H-1002-03", "account_id": "ACC-1002", "created_at": "2026-02-20T09:05:00Z", "subject": "Inventory sync delay with warehouse feed", "category": "incident", "status": "resolved"},
+  {"ticket_id": "H-1002-04", "account_id": "ACC-1002", "created_at": "2026-02-26T15:30:00Z", "subject": "Question about invoice tax line", "category": "billing_query", "status": "resolved"},
+  {"ticket_id": "H-1002-05", "account_id": "ACC-1002", "created_at": "2026-03-03T10:00:00Z", "subject": "Change default report timezone", "category": "change_request", "status": "resolved"},
+  {"ticket_id": "H-1002-06", "account_id": "ACC-1002", "created_at": "2026-03-07T12:25:00Z", "subject": "Inventory sync delayed again", "category": "incident", "status": "resolved"},
+
+  {"ticket_id": "H-1003-01", "account_id": "ACC-1003", "created_at": "2026-02-02T08:20:00Z", "subject": "Cannot upload supplier CSV", "category": "incident", "status": "resolved"},
+  {"ticket_id": "H-1003-02", "account_id": "ACC-1003", "created_at": "2026-02-09T10:10:00Z", "subject": "Onboard three new buyers", "category": "access_request", "status": "resolved"},
+  {"ticket_id": "H-1003-03", "account_id": "ACC-1003", "created_at": "2026-02-16T11:45:00Z", "subject": "Report export fails with timeout", "category": "incident", "status": "resolved"},
+  {"ticket_id": "H-1003-04", "account_id": "ACC-1003", "created_at": "2026-02-23T14:30:00Z", "subject": "Duplicate charge on January invoice", "category": "billing_query", "status": "resolved"},
+  {"ticket_id": "H-1003-05", "account_id": "ACC-1003", "created_at": "2026-03-01T09:00:00Z", "subject": "Custom field for batch numbers", "category": "change_request", "status": "resolved"},
+  {"ticket_id": "H-1003-06", "account_id": "ACC-1003", "created_at": "2026-03-05T13:50:00Z", "subject": "Email notifications arriving late", "category": "incident", "status": "resolved"},
+
+  {"ticket_id": "H-1004-01", "account_id": "ACC-1004", "created_at": "2026-02-04T06:30:00Z", "subject": "Scheduled report not sent", "category": "incident", "status": "resolved"},
+  {"ticket_id": "H-1004-02", "account_id": "ACC-1004", "created_at": "2026-02-10T12:00:00Z", "subject": "MFA reset for analyst", "category": "access_request", "status": "resolved"},
+  {"ticket_id": "H-1004-03", "account_id": "ACC-1004", "created_at": "2026-02-17T09:40:00Z", "subject": "Dashboard widgets show stale data", "category": "incident", "status": "resolved"},
+  {"ticket_id": "H-1004-04", "account_id": "ACC-1004", "created_at": "2026-02-25T15:15:00Z", "subject": "Update invoice address", "category": "billing_query", "status": "resolved"},
+  {"ticket_id": "H-1004-05", "account_id": "ACC-1004", "created_at": "2026-03-02T10:20:00Z", "subject": "Dashboard widgets show stale data", "category": "incident", "status": "resolved"},
+  {"ticket_id": "H-1004-06", "account_id": "ACC-1004", "created_at": "2026-03-08T14:05:00Z", "subject": "Request for a sandbox environment", "category": "change_request", "status": "resolved"},
+
+  {"ticket_id": "H-1005-01", "account_id": "ACC-1005", "created_at": "2026-02-06T17:00:00Z", "subject": "Booking widget not loading on mobile", "category": "incident", "status": "resolved"},
+  {"ticket_id": "H-1005-02", "account_id": "ACC-1005", "created_at": "2026-02-13T09:30:00Z", "subject": "Add front desk users", "category": "access_request", "status": "resolved"},
+  {"ticket_id": "H-1005-03", "account_id": "ACC-1005", "created_at": "2026-02-19T11:10:00Z", "subject": "Invoice PDF will not download", "category": "billing_query", "status": "resolved"},
+  {"ticket_id": "H-1005-04", "account_id": "ACC-1005", "created_at": "2026-02-27T08:45:00Z", "subject": "SSO login failures", "category": "incident", "status": "resolved"},
+  {"ticket_id": "H-1005-05", "account_id": "ACC-1005", "created_at": "2026-03-04T13:25:00Z", "subject": "Change check-in time format", "category": "change_request", "status": "resolved"},
+  {"ticket_id": "H-1005-06", "account_id": "ACC-1005", "created_at": "2026-03-08T10:35:00Z", "subject": "Invoice PDF will not download", "category": "billing_query", "status": "resolved"}
+]
