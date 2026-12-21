@@ -2,7 +2,7 @@
 
 B2B support ticket triage prototype on Microsoft Foundry and Python. Classifies tickets, checks account data via tools, and drafts replies for human review, with priority, SLA and escalation calculated in code. Tested on fictional data for cross-account leakage and missed escalations.
 
-> **Status:** Phase 1 in progress. Steps 1 (data) and 2 (scoped tools) are done. The remaining steps are listed under [Build plan](#build-plan). Values marked *initial* (such as the priority matrix) are proposals that get finalised and tested in the step noted.
+> **Status:** Phase 1 is built and tested offline (all 7 steps). Remaining: the first live run against a deployed model, which has not happened. See the [risk note](docs/risk-note.md). Step 4 is done offline: the model client interface, stub client, schema validation, leakage check, pipeline and Foundry client are built and tested with fake SDK objects. The Foundry client has never been run against a real deployment yet. The remaining steps are listed under [Build plan](#build-plan). Values marked *initial* (such as the priority matrix) are proposals that get finalised and tested in the step noted.
 
 > **Fictional data only.** Every account, person, ticket and incident in this project is invented. It does not reference any real company, product, customer or internal system.
 
@@ -117,7 +117,7 @@ Priority is a pure Python function of contract tier and impact. The model has no
 
 `priority = f(contract_tier, impact)`
 
-### Priority matrix (initial)
+### Priority matrix
 
 | Tier | `all_users` | `multiple_users` | `single_user` |
 |---|---|---|---|
@@ -125,7 +125,7 @@ Priority is a pure Python function of contract tier and impact. The model has no
 | Silver | P1 | P2 | P3 |
 | Bronze | P2 | P3 | P4 |
 
-This matrix is the initial proposal. It is finalised and unit-tested in build step 3.
+The matrix lives in `app/priority.py` and is unit-tested. Changing it means updating `PRIORITY_MATRIX`, the tests, and the labels in `data/labels.json`.
 
 ### Where the tier comes from
 
@@ -191,7 +191,7 @@ Dedicated tests cover cross-account requests, SLA-risk tickets, repeat incidents
 ## Repository layout
 
 ```
-docs/          project notes and the one-page risk note
+docs/          risk note and architecture description
 data/          fictional accounts, tickets, labels
 prompts/       system prompt, one file per version (v1.md, v2.md, ...)
 app/           model client, tools, pipeline
@@ -223,6 +223,16 @@ No Azure, network or extra packages are needed so far:
 python -m unittest discover -s tests -t .
 ```
 
+## Running the evaluation
+
+```
+python3 tests/run_eval.py --client stub                 # perfect stub: proves the plumbing
+python3 tests/run_eval.py --client stub-flawed --no-save  # deliberate mistakes: proves the metrics catch them
+python3 tests/run_eval.py --compare tests/results/RUN_A.json tests/results/RUN_B.json
+```
+
+The report leads with the two risk metrics (cross-account leakage and missed escalations, target 0 for both). The command exits with code 1 if either is above target. Each saved run goes to `tests/results/<timestamp>_<client>_<prompt-version>.json`. The stub clients do not use a prompt or Azure. The Foundry client is opt-in: `python3 tests/run_eval.py --client foundry --confirm-live --limit 5 --prompt-version v1` (live, costs tokens; needs the setup below).
+
 ## Build plan
 
 ### Phase 1: batch pipeline
@@ -231,15 +241,27 @@ Built in sequence, with a review after each step:
 
 1. Fictional data: accounts, ticket history, open incidents, 60 labelled tickets. **Done** (see [`data/README.md`](data/README.md)).
 2. Python tools with account scoping, unit-tested without Azure. **Done** (`app/tools.py`, `tests/test_tools.py`).
-3. Priority, SLA and escalation logic as pure functions, with tests.
-4. Model client interface, stub client, pipeline and schema validation, then the Foundry client.
-5. System prompt in `prompts/v1.md`.
-6. Test harness and results output.
-7. Final README, one-page risk note in `docs/`, and architecture description.
+3. Priority, SLA and escalation logic as pure functions, with tests. **Done** (`app/priority.py`, `app/escalation.py`).
+4. Model client interface, stub client, pipeline and schema validation, then the Foundry client. **Done offline** (`app/client.py`, `app/schema.py`, `app/leakage.py`, `app/pipeline.py`, `app/foundry_client.py`). The live path is untested until a model is deployed.
+5. System prompt in `prompts/v1.md`. **Done** (loader in `app/prompts.py`).
+6. Test harness and results output. **Done** (`app/evaluation.py`, `tests/run_eval.py`, `app/reply_policy.py`).
+7. Final README, one-page risk note and architecture description. **Done** ([`docs/risk-note.md`](docs/risk-note.md), [`docs/architecture.md`](docs/architecture.md)).
 
 ### Phase 2: review UI (planned, not started)
 
 A small read-only Streamlit viewer, built after Phase 1 is reviewed. It reads saved pipeline output and `tests/results/` and shows tickets, draft replies, escalation reasons and the two risk metrics. It does not call Azure.
+
+## Foundry setup (only needed for live runs)
+
+Nothing here is required for the stub runs or the tests.
+
+1. `python3 -m venv .venv && .venv/bin/pip install -r requirements.txt`
+2. In the Foundry portal, create a project with the basic setup (no idle cost) and deploy one small model. You pay only for tokens.
+3. Sign in with `az login` (Entra ID, no keys). Your account needs a role on the project that allows creating agents. The exact role is not yet verified.
+4. `cp .env.example .env` and fill in `FOUNDRY_PROJECT_ENDPOINT` and `FOUNDRY_MODEL_NAME`. `.env` is git-ignored.
+5. Start small: `.venv/bin/python tests/run_eval.py --client foundry --confirm-live --limit 5`. A token budget (`--max-tokens`) stops runaway cost.
+
+Not yet verified against the live service: whether strict structured output accepts the nullable `duplicate_of_incident` field, whether `max_output_tokens` is accepted on agent calls, and the role needed.
 
 ## License
 
